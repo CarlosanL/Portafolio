@@ -1,13 +1,22 @@
-# Portfolio ¡Hola, bienvenido a mi proyecto de portafolio!
+# Portafolio de Carlos Sánchez
 
-## Herramientas utilizadas:
+Sitio personal hecho con Angular 21.
 
-* HTML
+## Verlo en local
 
-* CSS
+Necesitas Node.js 20.19 o posterior.
 
-* Flex-box
+```bash
+npm install
+npm start
+```
 
-## Hecho por:
+Abre http://localhost:4200. Los cambios se recargan solos.
 
-###Carlos Sanchez
+## Editar el contenido
+
+Proyectos destacados, Odoo, IA, tecnologías y trayectoria están en `src/app/contenido.ts`. La estructura está en `src/app/app.html` y los estilos en `src/styles.css`.
+
+## Publicar
+
+`npm run build` genera el sitio en `dist/portafolio/browser`. Vercel lo toma de `vercel.json`.

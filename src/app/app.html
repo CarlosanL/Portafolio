@@ -1,0 +1,274 @@
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <a class="marca" href="#inicio">Carlos Sánchez</a>
+  <nav aria-label="Principal">
+    @for (m of menu; track m.id) {
+      <a [href]="'#' + m.id" [attr.aria-current]="activa() === m.id ? 'true' : null">{{ m.texto }}</a>
+    }
+  </nav>
+</header>
+
+<main id="contenido">
+  <section id="inicio" data-menu="" class="portada margen">
+    <h1>
+      <span>Sistemas para gobierno.</span>
+      <span>Odoo para empresas.</span>
+      <span>IA donde sí ayuda.</span>
+    </h1>
+    <div class="portada__texto">
+      <p>
+        Soy Carlos Sánchez, desarrollador Full Stack. Paso procesos que viven en papel, hojas de
+        cálculo o sistemas viejos a herramientas que la gente usa todos los días.
+      </p>
+      <div class="acciones">
+        <a class="boton boton--claro" href="#contacto">Contactarme</a>
+        <a class="boton boton--linea" href="#proyectos">Ver proyectos</a>
+      </div>
+    </div>
+    <div class="portada__foto">
+      <img src="carlos.png" width="490" height="555" alt="Retrato de Carlos Sánchez">
+    </div>
+  </section>
+
+  <section id="proyectos" data-menu="proyectos">
+    <div class="margen seccion__inicio">
+      <div>
+        <h2>Lo mejor que he construido</h2>
+        <p class="entrada">
+          Sistemas que ordenan el trabajo diario: reciben solicitudes, controlan la producción y
+          convierten datos dispersos en reportes claros.
+        </p>
+      </div>
+      <dl class="resumen">
+        <div>
+          <dt>Para quién</dt>
+          <dd>Gobierno, fábricas y comercios</dd>
+        </div>
+        <div>
+          <dt>Qué hago</dt>
+          <dd>Pantallas, servicios, bases de datos, reportes y documentos en PDF</dd>
+        </div>
+        <div>
+          <dt>Cómo trabajo</dt>
+          <dd>En equipo o por mi cuenta, desde entender el problema hasta probar la solución</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="escenas">
+      <article class="escena margen">
+        <h3>Plataforma de trámites gubernamentales</h3>
+        <div>
+          <p>
+            Lleva cada solicitud desde que se ingresa hasta que se entrega el documento. He trabajado en
+            formularios que se configuran sin programar, permisos por usuario, tableros, mapas,
+            mensajería interna y documentos en PDF.
+          </p>
+          <p class="etiquetas">Angular, NestJS, microservicios, RabbitMQ, Prisma, SQL Server, Docker</p>
+        </div>
+        <ol class="etapas" aria-label="Recorrido de una solicitud">
+          <li>Ingreso</li>
+          <li>Asignación</li>
+          <li>Revisión</li>
+          <li>Documento</li>
+        </ol>
+      </article>
+      @for (p of destacados; track p.titulo) {
+        <article class="escena margen">
+          <h3>{{ p.titulo }}</h3>
+          <div>
+            <p>{{ p.texto }}</p>
+            <p class="etiquetas">{{ p.tecnologias }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="odoo" data-menu="odoo" class="seccion">
+    <div class="margen">
+      <h2>Odoo a la medida</h2>
+      <p class="entrada">
+        Odoo reúne ventas, almacén, producción y contabilidad en un solo sistema. Con el equipo
+        desarrollo lo que le falta a cada empresa para trabajar a su manera.
+      </p>
+    </div>
+    <ul class="indice">
+      @for (o of odoo; track o.area) {
+        <li class="margen">
+          <h3>{{ o.area }}</h3>
+          <p>{{ o.texto }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section id="ia" data-menu="ia" class="seccion margen">
+    <h2>La IA propone, una persona decide</h2>
+    <p class="entrada">
+      Integro modelos de lenguaje en sistemas que ya están en uso. Un ejemplo: el cliente pide por
+      mensaje y el vendedor recibe el pedido listo para revisar.
+    </p>
+
+    <div class="demo" [class.demo--lista]="convertido()">
+      <h3>Mensaje del cliente</h3>
+      <p class="demo__mensaje">
+        Hola, buenas tardes. ¿Me mandas <mark>3 rollos de azul marino</mark> y
+        <mark>2 de negro</mark>? Los ocupo <mark>para el viernes</mark>. Si tienes blanco,
+        <mark>agrégame 1</mark>, porfa.
+      </p>
+      <button type="button" class="boton" (click)="convertido.set(!convertido())">
+        {{ convertido() ? 'Volver a empezar' : 'Convertir en pedido' }}
+      </button>
+      <div class="demo__pedido" aria-live="polite">
+        <h3>Pedido</h3>
+        @if (convertido()) {
+          <ul>
+            <li><strong>3 rollos</strong>Azul marino</li>
+            <li><strong>2 rollos</strong>Negro</li>
+            <li><strong>1 rollo</strong>Blanco, revisar existencia</li>
+            <li><strong>Viernes</strong>Entrega</li>
+          </ul>
+          <p class="demo__persona">El vendedor revisa y confirma.</p>
+        } @else {
+          <p>Convierte el mensaje para ver aquí los productos y la fecha de entrega.</p>
+        }
+      </div>
+    </div>
+    <p class="nota">Demostración con datos de ejemplo.</p>
+
+    <h3 class="apartado">Lo que puedo hacer con IA</h3>
+    <ul class="columnas columnas--3">
+      @for (c of capacidadesIa; track c.titulo) {
+        <li>
+          <h4>{{ c.titulo }}</h4>
+          <p>{{ c.texto }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section id="flujo-ia" data-menu="ia" class="seccion seccion--palida margen">
+    <h2>Así trabajo con IA</h2>
+    <p class="entrada">
+      Uso la IA como un asistente que puede leer un proyecto completo, proponer cambios y ejecutar
+      tareas. Le doy contexto, le pongo límites y reviso lo que hace.
+    </p>
+
+    <h3 class="apartado">Para qué la uso</h3>
+    <ul class="columnas columnas--4">
+      @for (u of usosIa; track u.titulo) {
+        <li>
+          <h4>{{ u.titulo }}</h4>
+          <p>{{ u.texto }}</p>
+        </li>
+      }
+    </ul>
+
+    <h3 class="apartado">Un ejemplo, de principio a fin</h3>
+    <p class="entrada">Una empresa reporta un problema en su sistema. Así lo resolvemos entre la IA y yo.</p>
+    <blockquote>“Al vendedor le sale mal el total cuando el cliente tiene descuento.”</blockquote>
+    <div class="pasos" role="group" aria-label="Pasos del ejemplo">
+      @for (c of casoIa; track c.paso) {
+        <button
+          type="button"
+          [class.hecho]="$index <= paso()"
+          [attr.aria-current]="paso() === $index ? 'step' : null"
+          (click)="paso.set($index)"
+        >
+          {{ c.paso }}
+        </button>
+      }
+    </div>
+    <div class="turnos" aria-live="polite">
+      <div class="turno turno--ia">
+        <h4>La IA</h4>
+        <p>{{ casoIa[paso()].ia }}</p>
+      </div>
+      <div class="turno turno--yo">
+        <h4>Yo</h4>
+        <p>{{ casoIa[paso()].yo }}</p>
+      </div>
+      <p class="turnos__resultado"><strong>Resultado:</strong> {{ casoIa[paso()].resultado }}</p>
+    </div>
+    <p class="nota">Caso de ejemplo basado en mi forma de trabajar.</p>
+
+    <h3 class="apartado">Cuando la tarea es grande, la reparto</h3>
+    <p class="entrada">
+      Un subagente es un asistente aparte con una sola tarea. Trabaja por su cuenta y regresa un
+      resumen, así el agente principal no pierde el hilo.
+    </p>
+    <div class="equipo">
+      <p class="equipo__yo"><strong>Yo</strong>Defino el objetivo y decido</p>
+      <p class="equipo__agente"><strong>Agente principal</strong>Coordina y construye</p>
+      <ul>
+        @for (a of agentes; track a.nombre) {
+          <li>
+            <h4>{{ a.nombre }}</h4>
+            <p>{{ a.texto }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+    <p class="nota">
+      Configuré los dos revisores en modo de solo lectura: señalan problemas, pero no pueden cambiar
+      el código.
+    </p>
+
+    <h3 class="apartado">Qué cambió en mi trabajo</h3>
+    <ul class="cambios">
+      @for (m of mejorasIa; track m.ahora) {
+        <li>
+          <p><span>Antes</span>{{ m.antes }}</p>
+          <p class="cambios__ahora"><span>Ahora</span>{{ m.ahora }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section id="tecnologias" data-menu="tecnologias" class="seccion seccion--azul margen">
+    <h2>Tecnologías</h2>
+    <dl class="tecnologias">
+      @for (t of tecnologias; track t.grupo) {
+        <div>
+          <dt>{{ t.grupo }}</dt>
+          <dd><strong>{{ t.principal }}</strong>{{ t.resto }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  <section id="trayectoria" data-menu="trayectoria" class="seccion margen">
+    <h2>De la terapia física al código</h2>
+    <p class="entrada">
+      Antes de programar coordiné la operación de una clínica. Ahí aprendí a escuchar cómo trabaja la
+      gente, y es lo primero que hago en cada proyecto.
+    </p>
+    <ol class="linea">
+      @for (t of trayectoria; track t.titulo) {
+        <li>
+          <p class="linea__fecha">{{ t.fecha }}</p>
+          <h3>{{ t.titulo }}</h3>
+          <p>{{ t.texto }}</p>
+        </li>
+      }
+    </ol>
+    <p class="nota">
+      Certificados de Alura:
+      <a href="https://app.aluracursos.com/degree/certificate/56a3a5b8-9913-4ebc-96ad-a4b389ce095d?lang">Lógica de programación con JavaScript</a>,
+      <a href="https://app.aluracursos.com/degree/certificate/508db2d5-6f0b-400d-a555-1fe6e887b3d1?lang">Principiante en programación</a> y
+      <a href="https://app.aluracursos.com/degree/certificate/ecc6d584-9a51-4825-901a-33ca59b192a6?lang">Formación personal</a>.
+    </p>
+  </section>
+
+  <section id="contacto" data-menu="" class="seccion contacto margen">
+    <h2>Cuéntame qué proceso te quita tiempo</h2>
+    <p>Escríbeme por LinkedIn y vemos si conviene un sistema, un módulo de Odoo o algo más sencillo.</p>
+    <ul>
+      @for (r of redes; track r.nombre) {
+        <li><a [href]="r.url">{{ r.nombre }}</a></li>
+      }
+    </ul>
+    <footer>Diseñado y desarrollado por Carlos Sánchez con Angular</footer>
+  </section>
+</main>
