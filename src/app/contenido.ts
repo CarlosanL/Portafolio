@@ -11,7 +11,6 @@ export const MENU = [
 export const REDES = [
   { nombre: 'LinkedIn', url: 'https://www.linkedin.com/in/carlosan1117/' },
   { nombre: 'GitHub', url: 'https://github.com/CarlosanL' },
-  { nombre: 'Instagram', url: 'https://www.instagram.com/ft_carlos_sl_/' },
 ];
 
 export const DESTACADOS = [
