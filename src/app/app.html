@@ -1,7 +1,7 @@
 <a class="saltar" href="#contenido">Ir al contenido</a>
 
 <header class="barra">
-  <a class="marca" href="#inicio">Carlos Sánchez</a>
+  <a class="marca" href="#inicio">Carlos Sanchez</a>
   <nav aria-label="Principal">
     @for (m of menu; track m.id) {
       <a [href]="'#' + m.id" [attr.aria-current]="activa() === m.id ? 'true' : null">{{ m.texto }}</a>
@@ -18,7 +18,7 @@
     </h1>
     <div class="portada__texto">
       <p>
-        Soy Carlos Sánchez, desarrollador Full Stack. Paso procesos que viven en papel, hojas de
+        Soy Carlos Sanchez, desarrollador Full Stack. Paso procesos que viven en papel, hojas de
         cálculo o sistemas viejos a herramientas que la gente usa todos los días.
       </p>
       <div class="acciones">
@@ -27,7 +27,7 @@
       </div>
     </div>
     <div class="portada__foto">
-      <img src="carlos.png" width="490" height="555" alt="Retrato de Carlos Sánchez">
+      <img src="carlos.png" width="490" height="555" alt="Retrato de Carlos Sanchez" />
     </div>
   </section>
 
@@ -276,6 +276,6 @@
         <li><a [href]="r.url">{{ r.nombre }}</a></li>
       }
     </ul>
-    <footer>Diseñado y desarrollado por Carlos Sánchez con Angular</footer>
+    <footer>Diseñado y desarrollado por Carlos Sanchez con Angular</footer>
   </section>
 </main>

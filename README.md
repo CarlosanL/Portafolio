@@ -1,4 +1,4 @@
-# Portafolio de Carlos Sánchez
+# Portafolio de Carlos Sanchez
 
 Sitio personal hecho con Angular 21.
 
