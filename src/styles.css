@@ -1,6 +1,6 @@
-/* Una sola familia de azules. Azul vivo = la IA. Azul noche = la decisión de una persona. */
+/* Una sola familia de azules. Azul medio = la IA. Azul noche = la decisión de una persona. */
 :root {
-  --azul: #1f35ff;
+  --azul: #1c2b80;
   --celeste: #9db0ff;
   --tinta: #0b1033;
   --noche: #04071a;
@@ -29,7 +29,7 @@ a { color: var(--azul); }
 .margen { padding-inline: max(var(--margen), (100% - 1500px) / 2); }
 .seccion { padding-block: clamp(5rem, 11vw, 10rem); }
 .seccion--palida { background: var(--palido); }
-.seccion--azul { background: var(--azul); color: var(--blanco); }
+.seccion--oscura { background: var(--noche); color: var(--blanco); }
 .entrada { max-width: 46ch; margin-top: 1.75rem; color: var(--gris); font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.45; }
 .apartado { margin-top: clamp(4.5rem, 8vw, 7.5rem); font-size: clamp(1.7rem, 3.2vw, 3rem); font-weight: 600; letter-spacing: -.025em; line-height: 1.1; text-wrap: balance; }
 .nota { max-width: 75ch; margin-top: 1.5rem; color: var(--gris); font-size: 1rem; }
@@ -67,7 +67,7 @@ a { color: var(--azul); }
   padding-block: clamp(2.5rem, 5vw, 5rem);
   background: var(--tinta); color: var(--blanco);
 }
-.portada :focus-visible, .seccion--azul :focus-visible { outline-color: var(--blanco); }
+.portada :focus-visible, .seccion--oscura :focus-visible { outline-color: var(--blanco); }
 .portada h1 { align-self: end; font-size: clamp(2.6rem, 5.3vw, 5.6rem); }
 .portada h1 span { display: block; }
 .portada h1 span + span { margin-top: .12em; }
@@ -159,10 +159,12 @@ blockquote { max-width: 22ch; margin-top: 2.5rem; font-size: clamp(1.8rem, 4.2vw
 
 /* Tecnologías */
 .tecnologias { margin-top: clamp(2.5rem, 5vw, 5rem); }
-.tecnologias > div { display: grid; grid-template-columns: 14rem 1fr; gap: .5rem 2rem; padding-block: 1.5rem; border-top: 1px solid #7c8aff; }
-.tecnologias dt { padding-top: .5rem; font-size: var(--texto); line-height: 1.3; }
-.tecnologias dd { max-width: 60rem; font-size: var(--texto); line-height: 1.45; }
-.tecnologias strong { display: block; margin-bottom: .4rem; font-size: clamp(1.9rem, 4.6vw, 4.5rem); font-weight: 700; letter-spacing: -.035em; line-height: 1; }
+.tecnologias > div { display: grid; grid-template-columns: 1fr 1.5fr; grid-template-rows: auto 1fr; gap: .4rem clamp(2rem, 5vw, 6rem); padding-block: 2rem; border-top: 1px solid #2c3566; }
+.tecnologias dt { color: var(--celeste); font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+.tecnologias__principal { font: 700 clamp(1.8rem, 2.7vw, 2.6rem)/1.1 var(--display); letter-spacing: -.03em; }
+.tecnologias dd:last-child { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.tecnologias ul { display: flex; flex-wrap: wrap; gap: .6rem; }
+.tecnologias li { padding: .5rem 1.1rem; border-radius: 99px; background: #18214f; font-size: clamp(1.1rem, 1.4vw, 1.3rem); line-height: 1.35; }
 
 /* Trayectoria */
 .linea { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2rem; margin-top: clamp(3rem, 5vw, 5rem); }
@@ -210,7 +212,7 @@ footer { margin-top: clamp(4rem, 8vw, 8rem); font-size: 1rem; }
   .turno { min-height: 0; }
   .equipo { gap: 3.25rem; }
   .equipo > p { --flecha-x: calc(50% - 1.15rem); --flecha-y: calc(100% + .9rem); --flecha-giro: 90deg; }
-  .tecnologias dt { padding-top: 0; }
+  .tecnologias dd:last-child { grid-column: 1; grid-row: auto; margin-top: .75rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

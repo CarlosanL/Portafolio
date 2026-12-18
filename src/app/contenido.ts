@@ -62,13 +62,13 @@ export const CAPACIDADES_IA = [
 ];
 
 export const TECNOLOGIAS = [
-  { grupo: 'Front-end', principal: 'Angular', resto: 'TypeScript, JavaScript, RxJS, Tailwind CSS, HTML, CSS, Alpine.js, Leaflet, FullCalendar' },
-  { grupo: 'Back-end', principal: 'NestJS y Laravel', resto: 'Node.js, PHP, Python, microservicios, API REST, RabbitMQ, WebSockets, JWT' },
-  { grupo: 'ERP', principal: 'Odoo 19', resto: 'Módulos en Python, vistas XML, reportes QWeb, JavaScript para punto de venta, portal, Odoo.sh' },
-  { grupo: 'Datos', principal: 'SQL Server y PostgreSQL', resto: 'Prisma, Redis, almacenamiento S3, Excel y CSV' },
-  { grupo: 'Inteligencia artificial', principal: 'API de Claude', resto: 'Subagentes, skills, MCP, automatización de navegador, extracción de datos, asistentes conversacionales' },
-  { grupo: 'Infraestructura', principal: 'Docker', resto: 'Contenedores para back-end y servicios, Git, GitLab, GitHub, Vercel' },
-  { grupo: 'Mis inicios', principal: 'React', resto: 'Con HTML, CSS y JavaScript, fue lo primero que usé al empezar a programar' },
+  { grupo: 'Front-end', principal: 'Angular', resto: ['TypeScript', 'JavaScript', 'RxJS', 'Tailwind CSS', 'HTML', 'CSS', 'Alpine.js', 'Leaflet', 'FullCalendar'] },
+  { grupo: 'Back-end', principal: 'NestJS y Laravel', resto: ['Node.js', 'PHP', 'Python', 'Microservicios', 'API REST', 'RabbitMQ', 'WebSockets', 'JWT'] },
+  { grupo: 'ERP', principal: 'Odoo 19', resto: ['Módulos en Python', 'Vistas XML', 'Reportes QWeb', 'JavaScript para punto de venta', 'Portal', 'Odoo.sh'] },
+  { grupo: 'Datos', principal: 'SQL Server y PostgreSQL', resto: ['Prisma', 'Redis', 'Almacenamiento S3', 'Excel y CSV'] },
+  { grupo: 'Inteligencia artificial', principal: 'API de Claude', resto: ['Subagentes', 'Skills', 'MCP', 'Automatización de navegador', 'Extracción de datos', 'Asistentes conversacionales'] },
+  { grupo: 'Infraestructura', principal: 'Docker', resto: ['Contenedores para back-end', 'Git', 'GitLab', 'GitHub', 'Vercel'] },
+  { grupo: 'Con lo que empecé a programar', principal: 'React', resto: ['HTML', 'CSS', 'JavaScript'] },
 ];
 
 export const TRAYECTORIA = [

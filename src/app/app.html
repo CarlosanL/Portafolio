@@ -226,13 +226,20 @@
     </ul>
   </section>
 
-  <section id="tecnologias" data-menu="tecnologias" class="seccion seccion--azul margen">
+  <section id="tecnologias" data-menu="tecnologias" class="seccion seccion--oscura margen">
     <h2>Tecnologías</h2>
     <dl class="tecnologias">
       @for (t of tecnologias; track t.grupo) {
         <div>
           <dt>{{ t.grupo }}</dt>
-          <dd><strong>{{ t.principal }}</strong>{{ t.resto }}</dd>
+          <dd class="tecnologias__principal">{{ t.principal }}</dd>
+          <dd>
+            <ul>
+              @for (r of t.resto; track r) {
+                <li>{{ r }}</li>
+              }
+            </ul>
+          </dd>
         </div>
       }
     </dl>
